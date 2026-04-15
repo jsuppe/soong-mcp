@@ -1,0 +1,31 @@
+// sample Android.bp for parser tests
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_defaults {
+    name: "vcam_defaults",
+    cflags: ["-Werror", "-Wall"],
+    shared_libs: ["liblog", "libbase"],
+}
+
+cc_library {
+    name: "libvcam",
+    defaults: ["vcam_defaults"],
+    srcs: [
+        "src/main.cpp",
+        "src/helper.cpp",
+    ],
+    static_libs: ["libfoo", "libbar"],
+    shared_libs: ["libcutils"],
+    /* block comment */
+    include_dirs: ["include"],
+}
+
+cc_binary {
+    name: "vcam_service",
+    srcs: ["service.cpp"],
+    shared_libs: ["libvcam", "libbinder"],
+    init_rc: ["vcam.rc"],
+}
